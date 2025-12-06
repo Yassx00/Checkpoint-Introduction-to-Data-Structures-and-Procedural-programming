@@ -1,0 +1,37 @@
+ALGORITHM sum
+Input: set1[m] , set2[n]
+output: sum
+VAR
+    sum: INTEGER := 0 ;
+    i,j: INTEGER ;
+    test: BOOLEAN ;
+BEGIN
+ // Add elements from set1 that are not in set2
+    FOR i FROM 0 TO m-1  DO
+        test := FALSE ;
+        FOR j FROM 0 TO n-1  DO
+            IF (set1[i] = set2[j]) THEN
+                test := TRUE ;
+                break ;
+            END_IF
+        END_FOR
+        IF (test = FALSE) THEN
+            sum := sum + set1[i] ;
+        END_IF
+    END_FOR
+    // Add elements from set2 that are not in set1
+    FOR i FROM 0 TO n-1  DO
+        test := FALSE ;
+        FOR j FROM 0 TO m-1  DO
+            IF (set2[i] = set1[j]) THEN
+                test := TRUE ;
+                break ;
+            END_IF
+        END_FOR
+        IF (test = FALSE) THEN
+            sum := sum + set2[i] ;
+        END_IF
+    END_FOR
+    \\Affichage du resultat
+    write("The sum of unique elements is: ", sum) ;
+END

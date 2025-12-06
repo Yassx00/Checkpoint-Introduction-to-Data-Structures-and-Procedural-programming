@@ -1,0 +1,35 @@
+ALGORITHM check
+VAR
+    i, j: INTEGER ;
+    x: INTEGER ;
+    p: FLOAT ;
+    v1[] , v2[] : ARRAY_OF FLOAT ;
+BEGIN
+    FOR i FROM 1 TO n DO
+        write("size of v for pair", i, ": ")
+        read(x)
+
+        Declare v1[x], v2[x]
+
+
+        write("Enter elements of vector 1: ")
+        FOR j FROM 0 TO x-1 DO
+            read(v1[j])
+        END_FOR
+
+
+        write("Enter elements of vector 2: ")
+        FOR j FROM 0 TO x-1 DO
+            read(v2[j])
+        END_FOR
+
+
+        p := dot_product(v1, v2, x)
+        
+        IF p = 0 THEN
+            write("Pair ", i, " is ORTHOGONAL")
+        ELSE
+            write("Pair ", i, " is NOT orthogonal (dot product = ", p, ")")
+        END_IF
+    END_FOR
+END
